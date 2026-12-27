@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikael Vidal · Desenvolvedor de Software</title>
+<meta name="description" content="Portfólio de Mikael Vidal (Marcos Mikael Lima Vidal): sistemas web, aplicativos e integrações com IA em uso real.">
+<style>
+  :root {
+    --fundo: #f7f7f5;
+    --cartao: #ffffff;
+    --texto: #1d1d1f;
+    --suave: #5f6368;
+    --linha: #e4e4e0;
+    --destaque: #0b6e4f;
+    --destaque-claro: #e6f2ed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+  .pagina { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { margin-bottom: 40px; }
+  h1 { font-size: 2.4rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .titulo { font-size: 1.15rem; color: var(--destaque); font-weight: 600; margin: 0 0 12px; }
+  .local { color: var(--suave); margin: 0 0 20px; }
+  .resumo { font-size: 1.05rem; max-width: 720px; margin: 0 0 24px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .botao {
+    display: inline-block; padding: 9px 18px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid var(--destaque); color: var(--destaque); background: transparent;
+  }
+  .botao.principal { background: var(--destaque); color: #fff; }
+  h2 {
+    font-size: 1.3rem; margin: 48px 0 18px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--linha);
+  }
+  .nota { color: var(--suave); font-size: 0.92rem; margin: -6px 0 18px; }
+  .projetos { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .projeto {
+    background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px;
+    padding: 22px 24px 18px;
+  }
+  .topo-projeto { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+  .projeto h3 { margin: 0; font-size: 1.15rem; }
+  .selo {
+    font-size: 0.75rem; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--linha); color: var(--suave); white-space: nowrap;
+  }
+  .contexto { color: var(--suave); font-size: 0.92rem; margin: 2px 0 14px; }
+  .caso { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 0 0 14px; }
+  .caso dt { font-weight: 700; color: var(--destaque); font-size: 0.9rem; padding-top: 1px; }
+  .caso dd { margin: 0; }
+  details.tecnico { margin: 0 0 14px; border-top: 1px dashed var(--linha); padding-top: 10px; }
+  details.tecnico summary { cursor: pointer; font-weight: 600; color: var(--destaque); font-size: 0.92rem; }
+  details.tecnico ul { margin: 10px 0 0; padding-left: 18px; font-size: 0.93rem; }
+  details.tecnico li { margin-bottom: 4px; }
+  .stack dt { font-weight: 700; margin-top: 10px; }
+  .stack dd { margin: 2px 0 0; color: var(--suave); }
+  @media print { details.tecnico > *:not(summary) { display: block; } }  .tecnologias { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.78rem; padding: 3px 9px; border-radius: 999px;
+    background: var(--destaque-claro); color: var(--destaque); font-weight: 600;
+  }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .item { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; }
+  .item strong { display: block; margin-bottom: 4px; }
+  .item span { color: var(--suave); font-size: 0.95rem; }
+  .formacao p { margin: 0 0 6px; }
+  .contato-final { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 22px 24px; }
+  .contato-final p { margin: 0 0 14px; }
+  footer { margin-top: 40px; color: var(--suave); font-size: 0.9rem; }
+  .contato-impresso { display: none; color: var(--suave); }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.9rem; }
+    .caso { grid-template-columns: 1fr; gap: 2px; }
+    .caso dd { margin-bottom: 8px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .pagina { padding: 0; max-width: none; }
+    .botoes, .contato-final .botoes { display: none; }
+    .contato-impresso { display: block; }
+    .projeto, .item { break-inside: avoid; border-color: #ccc; }
+    h2 { margin-top: 24px; }
+    @page { margin: 14mm; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+<header>
+  <h1>Mikael Vidal</h1>
+  <p class="titulo">Desenvolvedor de Software · Sistemas web, aplicativos e integrações com IA</p>
+  <p class="local">Mossoró/RN · atendo projetos remotos</p>
+  <p class="resumo">
+    Desenvolvo sistemas completos que estão em uso real, do servidor ao aplicativo, e cuido da
+    publicação e da manutenção depois da entrega. Já levei projetos da ideia à produção para uma
+    empresa de perfuração offshore, um posto de recarga de carro elétrico e uma carteira de
+    usinas solares.
+  </p>
+  <div class="botoes">
+    <a class="botao principal" href="mailto:mikael.vidal@gmail.com">Falar comigo</a>
+    <a class="botao" href="https://wa.me/5584996488895">WhatsApp</a>
+  </div>
+  <p class="contato-impresso">mikael.vidal@gmail.com · WhatsApp (84) 99648-8895</p>
+</header>
+
+<section>
+  <h2>Projetos</h2>
+  <p class="nota">Projetos feitos para clientes. Por contrato, código e telas não são públicos;
+    cada um está descrito pelo problema, pelo que eu fiz e pelo resultado.</p>
+  <div class="projetos">
+
+    <article class="projeto">
+      <div class="topo-projeto">
+        <h3>VISI · Segurança do trabalho com IA</h3>
+        <span class="selo">Projeto para cliente</span>
+      </div>
+      <p class="contexto">EBIA (Empresa Brasileira de IA) · implantado na Foresea (perfuração offshore)</p>
+      <dl class="caso">
+        <dt>Problema</dt>
+        <dd>As equipes gravam vídeos e áudios das tarefas em campo, mas transformar esse material em
+          relatório e plano de ação de segurança era trabalho manual e demorado.</dd>
+        <dt>O que fiz</dt>
+        <dd>Desenvolvi o aplicativo para computador e o servidor que usa IA para analisar as
+          gravações e montar os relatórios. Fiz também a versão instalada dentro da rede da empresa,
+          com login corporativo e atualização automática.</dd>
+        <dt>Resultado</dt>
+        <dd>Sistema em uso na Foresea, rodando no servidor da própria empresa, sem os dados saírem
+          da rede dela.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <ul>
+          <li>Servidor em Python/Django REST com PostgreSQL, filas de processamento e armazenamento de vídeo em nuvem (Google Cloud Run, Cloud SQL, Cloud Storage).</li>
+          <li>Aplicativo desktop em Tauri (Rust + React/TypeScript) com instalador assinado e atualização automática por canais (teste e produção).</li>
+          <li>Pipeline de IA em etapas: transcrição, análise do vídeo e consolidação, com prompts versionados e conferência das respostas.</li>
+          <li>Versão on-premise em Docker Compose, com login pelo Active Directory (LDAP) e script de atualização com volta automática se a versão nova falhar.</li>
+          <li>Permissões por papel e por empresa, suíte com cerca de 4 mil testes automatizados, revisão de código por PR e deploy contínuo.</li>
+        </ul>
+      </details>
+      <div class="tecnologias">
+        <span class="tag">Python</span><span class="tag">Django</span><span class="tag">React</span>
+        <span class="tag">IA generativa</span><span class="tag">Docker</span>
+      </div>
+      <!-- DEPOIMENTO: quando o contratante mandar, colocar aqui:
+      <blockquote class="depoimento">"texto" <cite>Nome, cargo</cite></blockquote> -->
+    </article>
+
+    <article class="projeto">
+      <div class="topo-projeto">
+        <h3>Eletroposto de autoatendimento</h3>
+        <span class="selo">Projeto para cliente</span>
+      </div>
+      <p class="contexto">Sistema completo para posto de recarga de carro elétrico</p>
+      <dl class="caso">
+        <dt>Problema</dt>
+        <dd>O posto precisava funcionar sem atendente: cobrar, liberar a recarga e devolver o que não
+          fosse usado, tudo sozinho.</dd>
+        <dt>O que fiz</dt>
+        <dd>Desenvolvi o sistema do zero: o cliente lê o QR Code na pistola, paga por PIX ou cartão e
+          acompanha a recarga ao vivo no celular. O dono do posto tem um painel com as pistolas ao
+          vivo, alarmes e relatórios financeiros.</dd>
+        <dt>Resultado</dt>
+        <dd>Em produção com pagamentos reais, devolução automática da diferença e recibo por e-mail.
+          A tela do cliente atualiza em menos de um segundo.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <ul>
+          <li>Comunicação com o carregador pelo protocolo OCPP 1.6J (WebSocket), com simulador próprio para testar quedas, reconexões e falhas.</li>
+          <li>API em Node.js/TypeScript (Fastify) e telas em Next.js; atualização ao vivo por SSE usando LISTEN/NOTIFY do PostgreSQL.</li>
+          <li>Pagamentos pela API do Mercado Pago: PIX e cartão com 3DS, pré-autorização, captura, estorno, webhooks assinados e idempotência.</li>
+          <li>Worker com Redis/BullMQ para prazos, fechamento e conciliação diária; razão financeiro só de inserção, com trilha de auditoria.</li>
+          <li>Painel com login de dois fatores (TOTP), observabilidade com Sentry, Prometheus e Grafana, alertas no Slack.</li>
+          <li>CI no GitHub Actions publicando imagens Docker e implantando sem parar o posto (duas instâncias atrás de nginx).</li>
+        </ul>
+      </details>
+      <div class="tecnologias">
+        <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Next.js</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Mercado Pago</span>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <div class="topo-projeto">
+        <h3>Sun Manager · Monitoramento de usinas solares</h3>
+        <span class="selo">Projeto para cliente</span>
+      </div>
+      <p class="contexto">Gestão de usinas fotovoltaicas</p>
+      <dl class="caso">
+        <dt>Problema</dt>
+        <dd>As usinas usam equipamentos de vários fabricantes, cada um com o seu portal. Saber qual
+          usina estava com problema exigia entrar em um por um.</dd>
+        <dt>O que fiz</dt>
+        <dd>Integrei os sistemas dos fabricantes para coletar a produção e as falhas automaticamente
+          e reunir tudo em um só painel, com avisos pelo WhatsApp.</dd>
+        <dt>Resultado</dt>
+        <dd>Cerca de 120 usinas de seis fabricantes acompanhadas num lugar só, com aviso quando uma
+          delas produz menos do que deveria.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <ul>
+          <li>Conectores para as APIs de seis fabricantes de inversores (como GoodWe, Sungrow, Fronius, Solis e SAJ), cada um com seu formato de autenticação.</li>
+          <li>Coleta agendada com Celery (beat), normalização das métricas por inversor, string e fase, e diagnóstico de queda de produção.</li>
+          <li>Sistema multiempresa com credenciais dos portais cifradas (AES-256) e envio de avisos pelo WhatsApp.</li>
+        </ul>
+      </details>
+      <div class="tecnologias">
+        <span class="tag">Python</span><span class="tag">Django</span><span class="tag">Celery</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <div class="topo-projeto">
+        <h3>BeTratto · App de agendamento e créditos</h3>
+        <span class="selo">Projeto para cliente</span>
+      </div>
+      <p class="contexto">Aplicativo para clientes de um serviço por assinatura</p>
+      <dl class="caso">
+        <dt>Problema</dt>
+        <dd>Os clientes precisavam comprar créditos, agendar e fazer check-in sem depender de
+          atendimento.</dd>
+        <dt>O que fiz</dt>
+        <dd>Desenvolvi o aplicativo, com carteira de créditos, agenda e check-in, refiz o visual de
+          todas as telas e montei o portal em que o gestor acompanha tudo.</dd>
+        <dt>Resultado</dt>
+        <dd>Aplicativo Android publicado, com novas versões entregues ao cliente.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <ul>
+          <li>Aplicativo em Flutter integrado à API do sistema, com regras de carteira de créditos e check-in.</li>
+          <li>Redesenho completo da interface e geração de versões Android assinadas para publicação.</li>
+        </ul>
+      </details>
+      <div class="tecnologias">
+        <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <div class="topo-projeto">
+        <h3>Tutores inteligentes para educação</h3>
+        <span class="selo">Projeto de pesquisa</span>
+      </div>
+      <p class="contexto">Projetos do INCT, em equipe</p>
+      <dl class="caso">
+        <dt>Problema</dt>
+        <dd>Levar um tutor com IA para alunos de escolas onde a internet é fraca ou não existe.</dd>
+        <dt>O que fiz</dt>
+        <dd>Trabalhei nas plataformas educacionais e num aplicativo em que o modelo de IA roda no
+          próprio celular, sem internet, além do monitoramento dos sistemas com alertas.</dd>
+        <dt>Resultado</dt>
+        <dd>Entregas por etapa ao instituto, com demonstrações e revisão de código em equipe.</dd>
+      </dl>
+      <details class="tecnico">
+        <summary>Detalhes técnicos</summary>
+        <ul>
+          <li>Modelo de linguagem (Gemma) rodando no próprio celular, sem internet, num app Flutter com download do modelo em segundo plano.</li>
+          <li>App em React Native com backend em Node.js/Express e Supabase; serviços em Python.</li>
+          <li>Monitoramento com Grafana e alertas automáticos por bot do Telegram.</li>
+        </ul>
+      </details>
+      <div class="tecnologias">
+        <span class="tag">Python</span><span class="tag">React Native</span><span class="tag">Flutter</span>
+        <span class="tag">IA no celular</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <h2>Como eu trabalho</h2>
+  <div class="grade">
+    <div class="item"><strong>Entrega por etapas</strong>
+      <span>Cada parte vem com uma versão para você testar antes de seguir para a próxima.</span></div>
+    <div class="item"><strong>Teste antes de entregar</strong>
+      <span>Testes automáticos e conferência do caso real antes de dizer que está pronto.</span></div>
+    <div class="item"><strong>Depois da entrega</strong>
+      <span>Publico, acompanho e corrijo. O sistema não fica abandonado depois que vai ao ar.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tecnologias</h2>
+  <dl class="stack">
+    <dt>Linguagens</dt><dd>Python, TypeScript/JavaScript, Dart, Rust (Tauri), SQL</dd>
+    <dt>Backend</dt><dd>Django e Django REST Framework, Node.js (Fastify, Express), Celery, BullMQ, APIs REST, WebSocket, SSE</dd>
+    <dt>Frontend e apps</dt><dd>React, Next.js, Tauri (desktop), Flutter, React Native</dd>
+    <dt>Banco de dados</dt><dd>PostgreSQL, Redis, Supabase</dd>
+    <dt>Inteligência artificial</dt><dd>APIs de IA generativa, engenharia de prompts, transcrição de áudio, análise de vídeo, modelos rodando no celular</dd>
+    <dt>Integrações</dt><dd>Mercado Pago (PIX e cartão), WhatsApp, e-mail, Active Directory/LDAP, protocolo OCPP, APIs de fabricantes de inversores</dd>
+    <dt>Infraestrutura</dt><dd>Docker e Docker Compose, Google Cloud (Cloud Run, Cloud SQL, Storage), Linux, nginx, VPS, instalação no servidor do cliente</dd>
+    <dt>Qualidade e entrega</dt><dd>Testes automatizados (pytest, Vitest, Playwright), GitHub Actions, revisão de código, Sentry, Prometheus, Grafana</dd>
+  </dl>
+</section>
+
+<section class="formacao">
+  <h2>Formação</h2>
+  <p><strong>Bacharelado Interdisciplinar em Tecnologia da Informação</strong> · UFERSA (concluído)</p>
+  <p><strong>Engenharia de Software</strong> · UFERSA (em andamento)</p>
+</section>
+
+<section>
+  <h2>Vamos conversar?</h2>
+  <div class="contato-final">
+    <p>Tem um sistema para tirar do papel ou um processo que poderia ser automatizado? Me conte a
+      ideia e eu respondo com um caminho e um prazo.</p>
+    <div class="botoes">
+      <a class="botao principal" href="mailto:mikael.vidal@gmail.com">Mandar e-mail</a>
+      <a class="botao" href="https://wa.me/5584996488895">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Marcos Mikael Lima Vidal · Mossoró/RN
+</footer>
+
+</main>
+</body>
+</html>
