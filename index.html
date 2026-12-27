@@ -25,7 +25,9 @@
   }
   .pagina { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
   header { margin-bottom: 40px; }
-  h1 { font-size: 2.4rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .cabecalho { display: flex; align-items: center; gap: 28px; margin-bottom: 8px; }
+  .foto { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cartao); box-shadow: 0 2px 10px rgba(0,0,0,0.12); flex-shrink: 0; }
+  @media (max-width: 560px) { .cabecalho { flex-direction: column; align-items: flex-start; gap: 16px; } .foto { width: 108px; height: 108px; } }  h1 { font-size: 2.4rem; margin: 0 0 4px; letter-spacing: -0.02em; }
   .titulo { font-size: 1.15rem; color: var(--destaque); font-weight: 600; margin: 0 0 12px; }
   .local { color: var(--suave); margin: 0 0 20px; }
   .resumo { font-size: 1.05rem; max-width: 720px; margin: 0 0 24px; }
@@ -96,9 +98,14 @@
 <main class="pagina">
 
 <header>
+  <div class="cabecalho">
+  <img class="foto" src="fotos/foto-perfil-400.jpg" alt="Foto de Mikael Vidal">
+  <div>
   <h1>Mikael Vidal</h1>
   <p class="titulo">Desenvolvedor de Software · Sistemas web, aplicativos e integrações com IA</p>
   <p class="local">Mossoró/RN · atendo projetos remotos</p>
+  </div>
+  </div>
   <p class="resumo">
     Desenvolvo sistemas completos que estão em uso real, do servidor ao aplicativo, e cuido da
     publicação e da manutenção depois da entrega. Já levei projetos da ideia à produção para uma
